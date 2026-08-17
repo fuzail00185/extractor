@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e6bea" />
+  <meta name="description" content="Offline PDF student importer and CSV generator for school administration." />
+  <title>Student Importer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/output.css" />
+</head>
+<body class="min-h-screen">
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar (desktop) -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-30 flex w-64 transform flex-col bg-slate-900 text-slate-200 transition-transform duration-200 md:static md:translate-x-0 -translate-x-full">
+      <div class="flex items-center gap-3 border-b border-slate-800 px-5 py-4">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-600 font-bold text-white">SI</div>
+        <div>
+          <div class="text-sm font-bold text-white">Student Importer</div>
+          <div class="text-xs text-slate-400">Offline Utility</div>
+        </div>
+      </div>
+
+      <nav id="nav" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm">
+        <a href="#/dashboard" data-route="dashboard"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#9633;</span> Dashboard
+        </a>
+        <a href="#/import" data-route="import"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#11015;</span> PDF Import
+        </a>
+        <a href="#/review" data-route="review"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#9998;</span> Student Review
+        </a>
+        <a href="#/records" data-route="records"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#9786;</span> Student Records
+        </a>
+        <a href="#/print" data-route="print"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#128424;</span> Print Center
+        </a>
+        <a href="#/seed" data-route="seed"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#9881;</span> Seed Settings
+        </a>
+        <a href="#/settings" data-route="settings"
+          class="nav-link flex items-center gap-3 rounded-lg px-3 py-2 text-slate-300 hover:bg-slate-800 hover:text-white">
+          <span class="w-5 text-center">&#9881;</span> Settings
+        </a>
+      </nav>
+
+      <div class="border-t border-slate-800 px-5 py-4 text-xs">
+        <div id="offline-indicator" class="flex items-center gap-2 text-emerald-400">
+          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
+          <span>Checking connection...</span>
+        </div>
+        <div class="mt-2 text-slate-500">Data stays on this device.</div>
+      </div>
+    </aside>
+
+    <!-- Mobile overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 z-20 hidden bg-black/50"></div>
+
+    <!-- Main -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header
+        class="sticky top-0 z-10 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur md:hidden">
+        <button id="menu-btn" class="rounded-lg p-2 hover:bg-slate-100" aria-label="Open menu">&#9776;</button>
+        <div class="font-bold text-slate-800">Student Importer</div>
+      </header>
+
+      <main id="view" class="flex-1 p-4 md:p-6">
+        <div id="view-loading" class="hidden">
+          <div class="py-12 text-center text-sm text-slate-500">Loading...</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mount points for UI layer -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-4 right-4 z-50 flex w-80 flex-col gap-2"></div>
+  <div id="loading-root" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/40"></div>
+  <div id="print-root" class="hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
